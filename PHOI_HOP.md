@@ -22,16 +22,27 @@ Mỗi chỗ khác nhau ghi một dòng vào `QUYET_DINH.md`. Chốt xong mới c
 
 ## 3. Chia khúc (frame tính theo CVAT, 0–24)
 
-Khúc kề nhau gối **1 frame**. Khúc chia theo số khối nên số frame mỗi người khác nhau (đầu đoạn đông vật hơn).
+Với nhóm 4 người hiện tại, nhóm chọn chia **frame chính** theo tỷ lệ 6–6–6–7 để phủ đủ 25 frame. Khúc gán trên CVAT vẫn gối **1 frame** để hai người cạnh nhau đối chiếu độc lập. Frame gối tính thêm ngoài số frame chính; khi ghép, frame gối thuộc người trước.
 
-| Người (`STT`) | Nhóm 4 | Nhóm 5 | Nhóm 6 |
-|---|---|---|---|
-| 1 | 0–4 | 0–3 | 0–3 |
-| 2 | 4–9 | 3–7 | 3–6 |
-| 3 | 9–15 | 7–11 | 6–9 |
-| 4 | 15–24 | 11–16 | 9–12 |
-| 5 | | 16–24 | 12–17 |
-| 6 | | | 17–24 |
+| Người (`STT`) | Frame chính (số frame) | Khúc gán trên CVAT, gồm frame gối |
+|---|---:|---:|
+| 1 | 0–5 (6) | 0–5 |
+| 2 | 6–11 (6) | 5–11 |
+| 3 | 12–17 (6) | 11–17 |
+| 4 | 18–24 (7) | 17–24 |
+
+Như vậy người 2, 3, 4 gán thêm một frame gối để so với người trước; các frame gối là 5, 11, 17. `tools/ghep.py` dùng phạm vi gán ở cột cuối để so sánh và chỉ giữ frame chính của mỗi người khi ghép.
+
+Với nhóm 5–6 người, giữ cách chia mặc định dưới đây (các khúc kề nhau gối 1 frame):
+
+| Người (`STT`) | Nhóm 5 | Nhóm 6 |
+|---|---|---|
+| 1 | 0–3 | 0–3 |
+| 2 | 3–7 | 3–6 |
+| 3 | 7–11 | 6–9 |
+| 4 | 11–16 | 9–12 |
+| 5 | 16–24 | 12–17 |
+| 6 | | 17–24 |
 
 ## 4. Đồng thuận sau khi gán
 

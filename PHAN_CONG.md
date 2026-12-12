@@ -1,11 +1,11 @@
 # Phân công công việc (nhóm 4 người)
 
-| STT | Thành viên | Khúc frame | Sổ phụ trách |
-| --: | --- | --- | --- |
-| 1 | Nguyễn Thế Anh (Trưởng nhóm) | 0–4 | `TEAM.md`, ghép tệp, repo |
-| 2 | Nguyễn Quốc Hưng | 4–9 | `QUYET_DINH.md` |
-| 3 | Đàm Trần Minh Quang | 9–15 | `SO_ID.csv` |
-| 4 | Nguyễn Hoàng Nhân | 15–24 | `KIEM_CHEO.md`, báo cáo, kiểm hướng/kích thước |
+| STT | Thành viên | Frame chính | Khúc gán CVAT (gồm frame gối) | Sổ phụ trách |
+| --: | --- | --- | --- | --- |
+| 1 | Nguyễn Thế Anh (Trưởng nhóm) | 0–5 (6 frame) | 0–5 | `TEAM.md`, ghép tệp, repo |
+| 2 | Nguyễn Quốc Hưng | 6–11 (6 frame) | 5–11 | `QUYET_DINH.md` |
+| 3 | Đàm Trần Minh Quang | 12–17 (6 frame) | 11–17 | `SO_ID.csv` |
+| 4 | Nguyễn Hoàng Nhân | 18–24 (7 frame) | 17–24 | `KIEM_CHEO.md`, báo cáo, kiểm hướng/kích thước |
 
 ## Việc chung (mọi người)
 - Cài CVAT 2.81.0, tạo task `P1` từ `cvat/d26_nhom_backup.zip`; đọc `GUIDELINE.md`, `PHOI_HOP.md`.
@@ -18,7 +18,7 @@
 **1 – Thế Anh (Trưởng nhóm)**
 - Phút 0–20: fork repo (public, đúng tên mẫu), thêm thành viên; điền `TEAM.md` (tên nhóm, MSSV, email); chép 3 tệp từ `mau/` ra thư mục gốc.
 - Phase 1/2: chạy `tools/ghep.py`, xử lý `khac_biet_p1/p2.csv`, chép `nhom.json`; chạy `tools/kiem_tra.py`; commit `Phase 1` (trước phút 130) và push.
-- Cấp `gid` đầu tiên (khúc 0–4) cho Phase 2.
+- Cấp `gid` đầu tiên (khúc chính 0–5) cho Phase 2.
 
 **2 – Quốc Hưng (Giữ guideline)**
 - Ghi mọi ca khó và cách chốt vào `QUYET_DINH.md`; chủ trì biểu quyết khi bất đồng.

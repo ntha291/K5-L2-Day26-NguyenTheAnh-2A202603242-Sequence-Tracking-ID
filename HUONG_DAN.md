@@ -26,7 +26,7 @@ Bài này dùng **CVAT 2.81.0 chạy bằng Docker trên laptop của bạn** (�
 
 1. Chọn công cụ cuboid, chọn lớp, chế độ **Shape** (chưa dùng Track), vẽ trong point cloud.
 2. Chỉnh trên ba hình chiếu (Top, Side, Front), đối chiếu ảnh camera, đặt `occlusion`, `truncated`, `uncertain`. Để trống `gid`.
-3. Chỉ gán khúc của mình (bảng trong [PHOI_HOP.md](PHOI_HOP.md)), kể cả frame gối ở hai đầu. Bấm `Ctrl+S` (Mac: `Cmd+S`) để lưu thường xuyên.
+3. Gán khúc của mình theo [PHOI_HOP.md](PHOI_HOP.md), gồm cả frame gối để người cạnh bên đối chiếu. Với nhóm 4 hiện tại, frame chính chia 6–6–6–7; frame gối là phần làm thêm và được giữ một lần khi ghép. Bấm `Ctrl+S` (Mac: `Cmd+S`) để lưu thường xuyên.
 4. **Lấy `annotations.json`:** ở trang **Tasks**, mở menu của task `P1` → **Backup Task**, tải file `.zip` ở trang **Requests**, giải nén ở **thư mục ngoài repo** (không giải nén trực tiếp vào thư mục repo để tránh lẫn `data/pointcloud/` vào Git) và lấy tệp `annotations.json`.
 5. Đặt `annotations.json` vào `nop_bai/p1/<số>.json` (`1.json`, `2.json`, ... khớp STT trong `TEAM.md`). Chép thêm một bản y hệt vào `nop_bai/p1/goc/<số>.json` và **không sửa bản trong `goc/` nữa** (điểm cá nhân chấm trên bản gốc). Commit và push.
 
