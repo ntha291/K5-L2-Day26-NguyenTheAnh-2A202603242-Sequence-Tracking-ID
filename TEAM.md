@@ -13,7 +13,7 @@ Số thứ tự (STT) trong bảng này phải khớp với tên tệp cá nhân
 | STT | Họ tên | MSSV | Email | Frame chính | Khúc gán CVAT (gồm frame gối) | Vai trò |
 | --: | ------ | ---- | ----- | ------------ | ------------ | ------- |
 |   1 | Nguyễn Thế Anh | 2A202603242 | ntheanh291@gmail.com | 0–5 (6 frame) | 0–5 | Trưởng nhóm |
-|   2 | Nguyễn Quốc Hưng | ...  | ...   | 6–11 (6 frame) | 5–11 | Giữ guideline |
+|   2 | Nguyễn Quốc Hưng | 2A202604038 | hungcui710@gmail.com | 6–11 (6 frame) | 5–11 | Giữ guideline |
 |   3 | Đàm Trần Minh Quang | 2A202603336 | damtranminhquang125@gmail.com | 12–17 (6 frame) | 11–17 | Giữ sổ ID |
 |   4 | Nguyễn Hoàng Nhân | 2A202603246 | ...   | 18–24 (7 frame) | 17–24 | QC (kiểm viết báo cáo & kiểm hướng/kích thước nếu nhóm 4) |
 
