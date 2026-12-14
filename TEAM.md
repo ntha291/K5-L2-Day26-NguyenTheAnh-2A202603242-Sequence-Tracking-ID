@@ -2,9 +2,9 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm:
-- Lớp / Level:
-- Repo nhóm: `K5-<Level>-DAY26-<TenNhom>-SequenceTrackingID`
+- Tên nhóm: Nhóm Nguyễn Thế Anh (K5-L2)
+- Lớp / Level: K5 - L2
+- Repo nhóm: `K5-L2-Day26-NguyenTheAnh-2A202603242-Sequence-Tracking-ID`
 
 ## Thành viên
 
@@ -12,22 +12,22 @@ Số thứ tự (STT) trong bảng này phải khớp với tên tệp cá nhân
 
 | STT | Họ tên | MSSV | Email | Frame chính | Khúc gán CVAT (gồm frame gối) | Vai trò |
 | --: | ------ | ---- | ----- | ------------ | ------------ | ------- |
-|   1 | Nguyễn Thế Anh | ...  | ...   | 0–5 (6 frame) | 0–5 | Trưởng nhóm |
+|   1 | Nguyễn Thế Anh | 2A202603242 | ntheanh291@gmail.com | 0–5 (6 frame) | 0–5 | Trưởng nhóm |
 |   2 | Nguyễn Quốc Hưng | ...  | ...   | 6–11 (6 frame) | 5–11 | Giữ guideline |
 |   3 | Đàm Trần Minh Quang | 2A202603336 | damtranminhquang125@gmail.com | 12–17 (6 frame) | 11–17 | Giữ sổ ID |
-|   4 | Nguyễn Hoàng Nhân | ...  | ...   | 18–24 (7 frame) | 17–24 | QC (kiểm viết báo cáo & kiểm hướng/kích thước nếu nhóm 4) |
+|   4 | Nguyễn Hoàng Nhân | 2A202603246 | ...   | 18–24 (7 frame) | 17–24 | QC (kiểm viết báo cáo & kiểm hướng/kích thước nếu nhóm 4) |
 
 *(Nếu nhóm 5 hoặc 6 người, thêm dòng 5, 6 và cập nhật cột `Khúc (frame)` đúng theo bảng chia khúc trong `PHOI_HOP.md`.)*
 
 ## Cá nhân
 
-Mỗi thành viên đồng thời tạo một báo cáo riêng trong `report/team/` theo dạng:
+Mỗi thành viên đồng thời tạo một báo cáo riêng trong `report/team/` theo dạng `report/team/MSSV_HoTen.md` (ví dụ: `report/team/2A202603242_NguyenTheAnh.md`).
 
-```text
-report/team/<MSSV>_<HoTen>.md
-```
+### Nguyễn Thế Anh - 2A202603242
 
-Ví dụ: `report/team/20241234_NguyenVanAn.md`.
+- **STT & khúc phụ trách:** STT 1 — Frame chính `0–5` (6 frame), khúc gán trên CVAT `0–5` (frame `5` là frame gối đối chiếu với STT 2).
+- **Vai trò & phần việc cụ thể:** Trưởng nhóm — quản lý repo nhóm, `TEAM.md`, `PHAN_CONG.md`, điều chỉnh và đồng bộ bảng chia khúc trong `tools/ghep.py`; gán nhãn 102 cuboid chế độ Shape ở Phase 1 (`0–5`), đồng bộ nhãn `Truck` (`gid = 1`) và `Cyclist` (`gid = 7`) ở bản làm việc `nop_bai/p1/1.json`; gộp 17 Track và gắn `gid` (`1–4`, `6–18`) khớp `SO_ID.csv` ở Phase 2 (`nop_bai/p2/1.json`, `nop_bai/p2/goc/1.json`); khởi tạo `QUYET_DINH.md` ở thư mục gốc.
+- **Bằng chứng:** `nop_bai/p1/goc/1.json`, `nop_bai/p1/1.json`, `nop_bai/p2/goc/1.json`, `nop_bai/p2/1.json`, `QUYET_DINH.md`, `SO_ID.csv` (`gid` 1–18), `report/team/2A202603242_NguyenTheAnh.md`.
 
 ### Đàm Trần Minh Quang - 2A202603336
 
