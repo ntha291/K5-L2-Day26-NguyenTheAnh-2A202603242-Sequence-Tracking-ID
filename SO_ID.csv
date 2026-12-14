@@ -1,0 +1,21 @@
+gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap
+1,Truck,xe buyt thung trang do co bien quang cao phia sau chay cung chieu giua duong,0,24,1
+2,Car,hatchback xanh dam KA-CT 859 do sat le trai thu nhat gan xe ghi hinh,0,13,1
+3,Car,hatchback xanh den Mercedes KA-WL 3275 do sat le trai thu hai,0,19,1
+4,Car,xe mui tran den Mercedes SLK KA-PK 59 do sat le trai thu ba (khuat sau Van o frame 17-19),0,24,1
+5,Car,hatchback den do sat le trai thu tu gan loi vao toa nha (khuat sau Van o frame 11-17),0,24,1
+6,Van,xe van xanh lam VW T4 KA-GV 199 chay nguoc chieu lan ben trai,0,22,1
+7,Cyclist,nguoi phu nu ao nau dap xe nguoc chieu sat hang xe do ben trai,0,13,1
+8,Pedestrian,nam ao thun den di bo cung chieu tren via he trai phia sat tuong,0,18,1
+9,Pedestrian,nu toc vang ao khoac sang di bo cung chieu tren via he trai phia sat le duong,0,18,1
+10,Pedestrian,nam ao thun xanh dam di bo nguoc chieu tren via he phai phia sat long duong,0,24,1
+11,Pedestrian,nam ao den quan short caro di bo nguoc chieu o giua nhom 3 nguoi via he phai,0,24,1
+12,Pedestrian,nam ao so mi caro xanh trang di bo nguoc chieu phia ngoai cung nhom 3 nguoi via he phai,0,24,1
+13,Pedestrian,nguoi mac ao trang di bo cung chieu phia truoc ngoai nang tren san ben phai,0,15,1
+14,Pedestrian,nam ao thun trang quan den di bo cung chieu hang gan san ben phai (ngoai cung ben trai),0,12,1
+15,Pedestrian,nam ao khoac nau quan jean di bo cung chieu hang gan san ben phai (thu hai tu trai),0,9,1
+16,Pedestrian,nguoi toc dai ao nau di bo cung chieu hang gan san ben phai (thu ba tu trai),0,8,1
+17,Pedestrian,nam ao xam deo tui cheo quan kaki di bo cung chieu hang gan san ben phai (thu tu tu trai),0,5,1
+18,Pedestrian,nam ao nau di bo cung chieu ngoai cung mep phai san ben phai,0,3,1
+19,Pedestrian,nguoi mac do toi di bo nguoc chieu canh cot bien tram buyt H via he phai (vao vung 40m tu frame 14),14,24,3
+20,Pedestrian,nguoi mac ao trang di bo nguoc chieu sau cot bien tram buyt H via he phai (vao vung 40m tu frame 14),14,24,3
