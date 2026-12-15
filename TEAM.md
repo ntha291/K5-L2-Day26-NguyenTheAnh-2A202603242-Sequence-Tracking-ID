@@ -29,6 +29,12 @@ Mỗi thành viên đồng thời tạo một báo cáo riêng trong `report/tea
 - **Vai trò & phần việc cụ thể:** Trưởng nhóm — quản lý repo nhóm, `TEAM.md`, `PHAN_CONG.md`, điều chỉnh và đồng bộ bảng chia khúc trong `tools/ghep.py`; gán nhãn 102 cuboid chế độ Shape ở Phase 1 (`0–5`), đồng bộ nhãn `Truck` (`gid = 1`) và `Cyclist` (`gid = 7`) ở bản làm việc `nop_bai/p1/1.json`; gộp 17 Track và gắn `gid` (`1–4`, `6–18`) khớp `SO_ID.csv` ở Phase 2 (`nop_bai/p2/1.json`, `nop_bai/p2/goc/1.json`); khởi tạo `QUYET_DINH.md` ở thư mục gốc.
 - **Bằng chứng:** `nop_bai/p1/goc/1.json`, `nop_bai/p1/1.json`, `nop_bai/p2/goc/1.json`, `nop_bai/p2/1.json`, `QUYET_DINH.md`, `SO_ID.csv` (`gid` 1–18), `report/team/2A202603242_NguyenTheAnh.md`.
 
+### Nguyễn Quốc Hưng - 2A202604038
+
+- **STT & khúc phụ trách:** STT 2 — Frame chính `6–11` (6 frame), khúc gán trên CVAT `5–11` (7 frame, gồm frame gối `5` đối chiếu với STT 1 và frame gối `11` đối chiếu với STT 3).
+- **Vai trò & phần việc cụ thể:** Giữ guideline (`QUYET_DINH.md`); gán 115 cuboid 3D chế độ Shape cho khúc `5–11` ở Phase 1 (`nop_bai/p1/2.json`, `nop_bai/p1/goc/2.json`); kiểm chéo khúc `11–17` của STT 3 (`2 → 3`) ở cả Phase 1 và Phase 2 (ghi 5 dòng chi tiết vào `KIEM_CHEO.md`); gộp 17 Track và điền đủ `gid` (`1–4`, `6–18`) khớp `100%` tại 2 frame gối `5` và `11` ở Phase 2 (`nop_bai/p2/2.json`, `nop_bai/p2/goc/2.json`).
+- **Bằng chứng:** `nop_bai/p1/goc/2.json`, `nop_bai/p1/2.json`, `nop_bai/p2/goc/2.json`, `nop_bai/p2/2.json`, `KIEM_CHEO.md` (5 dòng kiểm chéo `2 → 3`), `QUYET_DINH.md`, `report/team/2A202604038_NguyenQuocHung.md`.
+
 ### Đàm Trần Minh Quang - 2A202603336
 
 - **STT & khúc phụ trách:** STT 3 — Frame chính `12–17` (6 frame), khúc gán trên CVAT `11–17` (7 frame, gồm frame gối `11` đối chiếu với STT 2 và frame gối `17` đối chiếu với STT 4).
