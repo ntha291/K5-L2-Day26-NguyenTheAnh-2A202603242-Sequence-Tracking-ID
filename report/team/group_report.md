@@ -3,48 +3,60 @@
 ## 1. Thông tin nhóm
 
 - **Tên nhóm:** Nhóm Nguyễn Thế Anh (K5-L2)
-- **Số thành viên:** 4 (theo [TEAM.md](../../TEAM.md))
-- **Thành viên, MSSV, khúc frame và vai trò:** xem [TEAM.md](../../TEAM.md) và [PHAN_CONG.md](../../PHAN_CONG.md).
+- **Số thành viên:** 4
+- **Thành viên và phân công:** xem [TEAM.md](../../TEAM.md) và [PHAN_CONG.md](../../PHAN_CONG.md).
+- **Phạm vi:** Báo cáo tổng hợp trạng thái hiện thấy trong repository. Các đánh giá trực quan chỉ được khẳng định khi có biên bản tương ứng; việc đếm JSON không thay cho kiểm tra trên CVAT.
 
-> **Phạm vi báo cáo:** Tình trạng được tổng hợp từ các tệp hiện có trong repository. Các số liệu ghép và kết quả chưa có tệp/bằng chứng tương ứng được ghi là chưa xác minh, không suy đoán.
+## 2. Quy trình phối hợp và quyết định
 
-## 2. Quy trình phối hợp và hiệu chỉnh
+[QUYET_DINH.md](../../QUYET_DINH.md) ghi các quy ước về chia khúc, phân loại xe buýt thùng trắng-đỏ là `Truck`, người đạp xe là `Cyclist`, cùng điều kiện nhìn thấy, khoảng cách và số điểm LiDAR. Các khúc frame theo nhóm 4 là `0–5`, `5–11`, `11–17`, `17–24`; frame gối được dùng để bàn giao giữa các thành viên.
 
-[QUYET_DINH.md](../../QUYET_DINH.md) hiện ghi 4 quyết định: chia khúc nhóm 4 theo `0–5`, `5–11`, `11–17`, `17–24`; thống nhất `Truck` cho xe thùng trắng-đỏ (`gid = 1`); thống nhất `Cyclist` cho người đạp xe (`gid = 7`); và chỉ giữ vật trong phạm vi/điều kiện nhìn thấy theo guideline. Repository không lưu riêng các bản gán độc lập của từng thành viên cho frame 0 và 12, nên không thể thống kê số bất đồng ban đầu của hai frame này.
+## 3. Phase 1 — cuboid
 
-## 3. Số liệu bất đồng trước và sau xử lý
+Cả bốn cặp file làm việc và bản gốc Phase 1 đang có. Số shape trong bản làm việc theo từng tệp là:
 
-| Phase | Số dòng bất đồng ban đầu | Số dòng sau khi xử lý | Tình trạng xác minh |
-|---|---:|---:|---|
-| Phase 1 (`khac_biet_p1.csv`) | Chưa xác minh | Chưa xác minh | Không có CSV trong repository; `KIEM_CHEO.md` có 7 phát hiện `3 → 4`, cả 7 vẫn ghi “Chờ chủ khúc sửa”. |
-| Phase 2 (`khac_biet_p2.csv`) | Chưa xác minh | Chưa xác minh | Không có CSV và chưa có file ghép Phase 2. |
+| STT | File | Số shape | Trạng thái kiểm chéo ghi trong sổ |
+|---:|---|---:|---|
+| 1 | `nop_bai/p1/1.json` | 102 | Lượt `4 → 1` có 5 mục Phase 1, được đánh dấu đã sửa |
+| 2 | `nop_bai/p1/2.json` | 115 | Các lượt liên quan có ghi nhận tại frame gối 5 và 11 |
+| 3 | `nop_bai/p1/3.json` | 83 | Lượt `2 → 3` ghi nhận các sai khác tại frame 11 |
+| 4 | `nop_bai/p1/4.json` | 137 | 7 phát hiện `3 → 4` ở frame 17–24 được đánh dấu đã sửa |
 
-## 4. Ba ca khó và quyết định liên quan
+[KIEM_CHEO.md](../../KIEM_CHEO.md) là căn cứ cho các trạng thái kiểm chéo nêu trên. Các mục được đánh dấu “Đã sửa” phản ánh nội dung biên bản; repo không lưu ảnh chụp CVAT để kiểm chứng hình học độc lập.
 
-Các ca dưới đây được trích từ [QUYET_DINH.md](../../QUYET_DINH.md); đây là các quyết định được ghi nhận, không khẳng định chúng là ba ca duy nhất hoặc khó nhất của cả nhóm:
+Chưa có `nop_bai/p1/nhom.json`, nên bộ cuboid ghép toàn chuỗi chưa được nộp và chưa thể kết luận Phase 1 hoàn tất theo checklist. Lệnh tự kiểm Phase 1 hiện báo thiếu file ghép này.
 
-1. **Xe thùng trắng-đỏ giữa đường, `gid = 1`:** chốt `Truck` xuyên suốt chuỗi thay vì `Van`, dựa vào kích thước thân xe lớn và sự nhất quán trong sổ ID.
-2. **Người đạp xe ngược chiều, `gid = 7`:** chốt `Cyclist`, dùng một cuboid cho cả người và xe đạp theo guideline.
-3. **Vật đi khỏi ảnh camera hoặc vượt vùng gán trong frame 13–24:** chỉ giữ vật còn nhìn thấy, trong phạm vi không quá 40 m và có ít nhất 10 điểm LiDAR; đặt `Outside` khi vật rời vùng gán ở Phase 2.
+Chạy thử công cụ ghép trên bốn JSON hiện tại (đầu ra tạm thời, không đưa vào bài nộp) đã ghi **31 sai khác** tại các frame gối: 10 ở frame 5, 8 ở frame 11 và 13 ở frame 17. Các sai khác gồm vật chỉ một phía gán, lệch kích thước và lệch hướng. Một số mục tương tự trong sổ đã được đánh dấu sửa, nhưng dữ liệu hiện tại vẫn chưa khớp tại frame gối; cần đối chiếu CVAT và cập nhật biên bản trước khi tạo bản ghép cuối.
 
-Ngoài ra, [KIEM_CHEO.md](../../KIEM_CHEO.md) ghi 7 phát hiện Phase 1 ở khúc 17–24 (bỏ sót vật, vật đã ra khỏi ảnh, hướng xe, và thuộc tính `truncated`). Các mục hiện chưa có xác nhận sửa/kiểm lại.
+## 4. Phase 2 — tracking và `gid`
 
-## 5. Tổng hợp đóng góp và tình trạng tệp
+| STT | Hiện vật đang có | Trạng thái cấu trúc |
+|---:|---|---|
+| 1 | `nop_bai/p2/1.json` và `goc/1.json` | 17 Track |
+| 2 | `nop_bai/p2/2.json` và `goc/2.json` | 17 Track |
+| 3 | `nop_bai/p2/3.json` và `goc/3.json` | 15 Track |
+| 4 | `nop_bai/p2/4.json` và `goc/4.json` | 365 shape, 0 Track; 268 shape thiếu `gid` |
 
-- **STT 1 — Nguyễn Thế Anh:** có bản Phase 1 (`nop_bai/p1/1.json`, 102 shape trên frame 0–5) và Phase 2 (`nop_bai/p2/1.json`, 17 Track); phụ trách điều phối, chia khúc và sổ quyết định.
-- **STT 2 — Nguyễn Quốc Hưng:** được phân công giữ guideline/ghi quyết định và kiểm chéo STT 3; chưa có `nop_bai/p1/2.json` hay `nop_bai/p2/2.json` trong repository để xác nhận phần gán.
-- **STT 3 — Đàm Trần Minh Quang:** có bản Phase 1 (`nop_bai/p1/3.json`) và Phase 2 (`nop_bai/p2/3.json`, 15 Track); quản lý [SO_ID.csv](../../SO_ID.csv), ghi các phát hiện kiểm chéo STT 4 trong [KIEM_CHEO.md](../../KIEM_CHEO.md).
-- **STT 4 — Nguyễn Hoàng Nhân:** có bản Phase 1 (`nop_bai/p1/4.json`) và báo cáo cá nhân; phụ trách QC/biên bản/tổng hợp. Chưa có bản Phase 2 của STT 4, bản ghép Phase 1/2 hoặc kết quả lượt kiểm chéo `4 → 1` trong biên bản.
+File STT 4 trải trên frame 0–24; khúc 17–24 có 104 shape. Trong khúc này, 7 shape chưa có `gid` ở frame 18–20, và `gid = 3` xuất hiện nhiều lần trong mỗi frame 21–24. Vì thế dữ liệu STT 4 chưa đạt yêu cầu tracking và cần được rà soát/xuất lại trên CVAT. [SO_ID.csv](../../SO_ID.csv) có danh sách `gid` 1–20, nhưng sự tồn tại của sổ ID không xác nhận rằng mọi shape đã được nối đúng Track.
 
-Các đóng góp chi tiết của từng người nằm trong báo cáo cá nhân tại [report/team/](.).
+Chưa có `nop_bai/p2/nhom.json`. Lệnh tự kiểm Phase 2 hiện báo thiếu file ghép Phase 1 và Phase 2; chưa có kết quả ghép toàn chuỗi để xác nhận ID qua các mốc nối.
 
-## 6. Nếu làm lại
+## 5. Báo cáo cá nhân và sổ nhóm
 
-- Lưu kết quả hiệu chỉnh frame 0/12 và từng lượt kiểm chéo trong sổ ngay tại thời điểm thống nhất; ghi rõ người kiểm, chủ khúc, lỗi, trạng thái trước/sau sửa và người xác nhận.
-- Giữ nguyên bản gốc trong `goc/`, cập nhật bản làm việc sau kiểm chéo và ghi rõ lần kiểm lại.
-- Chỉ tổng hợp số liệu bất đồng từ các CSV đầu ra thực tế; không thay bằng số phát hiện trong biên bản vì hai nguồn có thể có cách đếm khác nhau.
-- Trước khi kết luận hoàn tất, bổ sung đủ tệp cá nhân, ghép `nhom.json` cho cả hai phase và chạy công cụ tự kiểm theo [SUBMISSION.md](../../SUBMISSION.md).
+Repository có báo cáo cho cả bốn thành viên:
 
-## 7. Trạng thái hoàn tất
+- [Nguyễn Thế Anh](2A202603242_NguyenTheAnh.md)
+- [Nguyễn Quốc Hưng](2A202604038_NguyenQuocHung.md)
+- [Đàm Trần Minh Quang](2A202603336_DamTranMinhQuang.md)
+- [Nguyễn Hoàng Nhân](2A202603246_NguyenHoangNhan.md)
 
-Repository hiện **chưa đủ bằng chứng để xác nhận bài nhóm hoàn tất**: thiếu bài STT 2, thiếu Phase 2 của STT 4, thiếu `nop_bai/p1/nhom.json` và `nop_bai/p2/nhom.json`; 7 phát hiện kiểm chéo Phase 1 vẫn chờ sửa. Báo cáo này ghi nhận trạng thái hiện có, không đánh dấu các mục đó là hoàn thành.
+Các sổ [SO_ID.csv](../../SO_ID.csv), [KIEM_CHEO.md](../../KIEM_CHEO.md) và [QUYET_DINH.md](../../QUYET_DINH.md) được giữ làm căn cứ cho ID, quyết định và các lượt QC.
+
+## 6. Việc còn lại để hoàn tất
+
+1. Rà soát và xuất lại Phase 2 của STT 4 thành Track; xử lý các shape thiếu `gid` và ID lặp trong khúc 17–24.
+2. Ghép `nop_bai/p1/nhom.json` từ các bản Phase 1, đồng thời rà báo cáo sai khác tại các frame gối trước khi chốt.
+3. Sau khi Phase 2 STT 4 hợp lệ, ghép `nop_bai/p2/nhom.json`, rà các điểm nối và kiểm tra ID toàn chuỗi.
+4. Chạy lại `tools/kiem_tra.py --phase 1 --so-nguoi 4` và `--phase 2 --so-nguoi 4`; hiện tại cả hai chưa đạt do thiếu file ghép.
+
+Vì Phase 1 chưa có file ghép và Phase 2 STT 4 chưa có Track, repository hiện chưa đủ bằng chứng để xác nhận bài nhóm hoàn tất.

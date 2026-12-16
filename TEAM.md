@@ -50,5 +50,5 @@ Mỗi thành viên đồng thời tạo một báo cáo riêng trong `report/tea
 ### Nguyễn Hoàng Nhân - 2A202603246
 
 - **STT & khúc phụ trách:** STT 4 — Frame chính `18–24` (7 frame), khúc gán trên CVAT `17–24` (8 frame, gồm frame gối `17` đối chiếu với STT 3).
-- **Vai trò & phần việc cụ thể:** QC (kiêm tổng hợp báo cáo nhóm `report/team/group_report.md` và rà soát độ lệch kích thước/hướng tại các frame gối); gán nhãn 133 cuboid chế độ Shape ở Phase 1 (`nop_bai/p1/4.json`, `nop_bai/p1/goc/4.json`, trọng tâm khúc `17–24`); kiểm chéo khúc `0–5` của STT 1 (`4 → 1`, ghi vào `KIEM_CHEO.md`); tổng hợp báo cáo nhóm và hoàn thiện báo cáo cá nhân.
-- **Bằng chứng:** `nop_bai/p1/goc/4.json`, `nop_bai/p1/4.json`, `KIEM_CHEO.md` (các dòng `4 → 1`), `report/team/group_report.md`, `report/team/2A202603246_NguyenHoangNhan.md`.
+- **Vai trò & phần việc cụ thể:** QC (kiêm tổng hợp báo cáo nhóm `report/team/group_report.md` và rà soát độ lệch kích thước/hướng tại các frame gối); gán nhãn Phase 1 (`nop_bai/p1/4.json`, `nop_bai/p1/goc/4.json`; bản làm việc hiện có 137 shape và 1 track, trọng tâm khúc `17–24`); kiểm chéo khúc `0–5` của STT 1 (`4 → 1`, ghi vào `KIEM_CHEO.md`); tổng hợp báo cáo nhóm và hoàn thiện báo cáo cá nhân. File Phase 2 STT 4 hiện có trong repository nhưng còn là shape, chưa có Track hoàn chỉnh.
+- **Bằng chứng:** `nop_bai/p1/goc/4.json`, `nop_bai/p1/4.json`, `nop_bai/p2/goc/4.json`, `nop_bai/p2/4.json`, `KIEM_CHEO.md` (các dòng `4 → 1`), `report/team/group_report.md`, `report/team/2A202603246_NguyenHoangNhan.md`.
