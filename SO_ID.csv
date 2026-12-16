@@ -1,9 +1,9 @@
 gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap
 1,Truck,xe buyt thung trang do co bien quang cao phia sau chay cung chieu giua duong,0,24,1
 2,Car,hatchback xanh dam KA-CT 859 do sat le trai thu nhat gan xe ghi hinh (ra khoi anh camera sau frame 13),0,13,1
-3,Car,hatchback xanh den Mercedes KA-WL 3275 do sat le trai thu hai,0,19,1
-4,Car,xe mui tran den Mercedes SLK KA-PK 59 do sat le trai thu ba (bi xe Van che khuat o frame 17-19),0,24,1
-5,Car,hatchback den do sat le trai thu tu gan loi vao toa nha (chua gan o 0-17 do xa/khuat sau Van; bat dau gan ro tu frame 18 trong khuc STT 4),18,24,4
+3,Car,hatchback xanh den Mercedes KA-WL 3275 do sat le trai thu hai (ra khoi anh camera sau frame 20),0,20,1
+4,Car,xe mui tran den Mercedes SLK KA-PK 59 do sat le trai thu ba (bi che khuat o frame 7 va sau xe Van o frame 17-20),0,24,1
+5,Car,hatchback den do xuoi chieu (+X) sat le trai thu tu gan loi vao toa nha (khuat sau Van o 0-17; bat dau gan ro tu frame 18 trong khuc STT 4),18,24,4
 6,Van,xe van xanh lam VW T4 KA-GV 199 chay nguoc chieu lan ben trai,0,22,1
 7,Cyclist,nguoi phu nu ao nau dap xe nguoc chieu sat hang xe do ben trai (ra khoi anh camera sau frame 13),0,13,1
 8,Pedestrian,nam ao thun den di bo cung chieu tren via he trai phia sat tuong,0,18,1
