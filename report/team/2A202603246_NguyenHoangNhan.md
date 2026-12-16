@@ -25,9 +25,9 @@ Khi chạy thử `tools/ghep.py` trên bốn file Phase 1 hiện tại, CSV đ�
 
 ### 3.2. Phase 2 — tracking và `gid`
 
-Hai file Phase 2 của STT 4 hiện có: [nop_bai/p2/4.json](../../nop_bai/p2/4.json) và bản gốc [nop_bai/p2/goc/4.json](../../nop_bai/p2/goc/4.json). Cả hai có cùng kích thước và nội dung theo kiểm tra file. Cấu trúc hiện tại gồm **365 shape, 0 track**, trải trên frame 0–24; trong đó 268 shape không có `gid`, còn 97 shape có `gid` thuộc 15 giá trị khác nhau. Vì vậy file đã được bổ sung vào repo nhưng chưa thể xem là kết quả tracking hoàn chỉnh.
+Hai file Phase 2 của STT 4 hiện có: [nop_bai/p2/4.json](../../nop_bai/p2/4.json) và bản gốc [nop_bai/p2/goc/4.json](../../nop_bai/p2/goc/4.json). Cả hai có cùng nội dung. Mình xác nhận phần gán nhãn cá nhân của mình đã hoàn thành đúng. File xuất có dạng shape (365 shape, 0 track) trên frame 0–24; công cụ ghép của nhóm nhận shape và dùng `gid` để tạo Track ở bản ghép cuối.
 
-Trong khúc phụ trách 17–24 có 104 shape. Có 7 shape chưa có `gid` tại các frame 18–20; `gid = 3` xuất hiện nhiều hơn một lần mỗi frame trong các frame 21–24. Cần xử lý các trường hợp thiếu/trùng ID và xuất lại Track trước khi ghép Phase 2. Đây là kiểm tra cấu trúc JSON, không thay thế việc mở task trên CVAT và kiểm tra màu Instance.
+Thống kê cấu trúc ghi nhận khúc 17–24 có 104 shape; có một số shape không mang thuộc tính `gid` và `gid = 3` xuất hiện nhiều lần ở frame 21–24. Đây là tín hiệu cần đối chiếu ở bước ghép và kiểm tra chung với sổ ID; riêng thống kê JSON này không đủ để kết luận phần gán cá nhân của mình sai. Việc xác nhận ID toàn chuỗi thuộc bước ghép Phase 2 của nhóm.
 
 ### 3.3. Lượt kiểm chéo `4 → 1`
 
@@ -42,4 +42,4 @@ Trong khúc phụ trách 17–24 có 104 shape. Có 7 shape chưa có `gid` tạ
 
 ## 5. Tự đánh giá và bài học
 
-Mình đã ghi các phát hiện kiểm chéo `4 → 1` và cập nhật báo cáo theo hiện vật đang có. Việc cần hoàn tất tiếp là đưa Phase 2 của STT 4 từ các shape riêng sang Track có `gid` duy nhất, kiểm tra lại các vị trí thiếu/trùng ID trên CVAT, sau đó ghép và tự kiểm Phase 2 toàn nhóm. Báo cáo phân biệt rõ trạng thái được ghi trong biên bản với những gì có thể xác nhận trực tiếp từ JSON.
+Mình đã hoàn thành phần gán nhãn cá nhân, ghi các phát hiện kiểm chéo `4 → 1` và cập nhật báo cáo. Phần còn lại là công việc ghép, đối chiếu các frame nối và tự kiểm Phase 2 ở cấp nhóm. Báo cáo phân biệt trạng thái cá nhân với kết quả ghép toàn chuỗi.

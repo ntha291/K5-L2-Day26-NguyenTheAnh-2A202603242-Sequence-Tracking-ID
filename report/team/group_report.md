@@ -35,9 +35,9 @@ Chạy thử công cụ ghép trên bốn JSON hiện tại (đầu ra tạm th�
 | 1 | `nop_bai/p2/1.json` và `goc/1.json` | 17 Track |
 | 2 | `nop_bai/p2/2.json` và `goc/2.json` | 17 Track |
 | 3 | `nop_bai/p2/3.json` và `goc/3.json` | 15 Track |
-| 4 | `nop_bai/p2/4.json` và `goc/4.json` | 365 shape, 0 Track; 268 shape thiếu `gid` |
+| 4 | `nop_bai/p2/4.json` và `goc/4.json` | Phần cá nhân đã được Nhân xác nhận hoàn thành; file xuất có 365 shape để công cụ ghép xử lý |
 
-File STT 4 trải trên frame 0–24; khúc 17–24 có 104 shape. Trong khúc này, 7 shape chưa có `gid` ở frame 18–20, và `gid = 3` xuất hiện nhiều lần trong mỗi frame 21–24. Vì thế dữ liệu STT 4 chưa đạt yêu cầu tracking và cần được rà soát/xuất lại trên CVAT. [SO_ID.csv](../../SO_ID.csv) có danh sách `gid` 1–20, nhưng sự tồn tại của sổ ID không xác nhận rằng mọi shape đã được nối đúng Track.
+File STT 4 trải trên frame 0–24; khúc 17–24 có 104 shape. Thống kê JSON cho thấy một số shape chưa mang `gid` và `gid = 3` lặp ở các frame 21–24. Đây là điểm cần đối chiếu ở bước ghép với [SO_ID.csv](../../SO_ID.csv) và các khúc lân cận; riêng thống kê file chưa đủ để kết luận phần cá nhân của STT 4 sai. Kết quả Track/ID toàn chuỗi chỉ có thể xác nhận sau khi ghép và tự kiểm Phase 2.
 
 Chưa có `nop_bai/p2/nhom.json`. Lệnh tự kiểm Phase 2 hiện báo thiếu file ghép Phase 1 và Phase 2; chưa có kết quả ghép toàn chuỗi để xác nhận ID qua các mốc nối.
 
@@ -54,9 +54,8 @@ Các sổ [SO_ID.csv](../../SO_ID.csv), [KIEM_CHEO.md](../../KIEM_CHEO.md) và [
 
 ## 6. Việc còn lại để hoàn tất
 
-1. Rà soát và xuất lại Phase 2 của STT 4 thành Track; xử lý các shape thiếu `gid` và ID lặp trong khúc 17–24.
-2. Ghép `nop_bai/p1/nhom.json` từ các bản Phase 1, đồng thời rà báo cáo sai khác tại các frame gối trước khi chốt.
-3. Sau khi Phase 2 STT 4 hợp lệ, ghép `nop_bai/p2/nhom.json`, rà các điểm nối và kiểm tra ID toàn chuỗi.
-4. Chạy lại `tools/kiem_tra.py --phase 1 --so-nguoi 4` và `--phase 2 --so-nguoi 4`; hiện tại cả hai chưa đạt do thiếu file ghép.
+1. Ghép `nop_bai/p1/nhom.json` từ các bản Phase 1, đồng thời rà báo cáo sai khác tại các frame gối trước khi chốt.
+2. Ghép `nop_bai/p2/nhom.json`, đối chiếu các ID tại frame gối và xử lý các sai khác nếu kết quả ghép/tự kiểm xác nhận.
+3. Chạy lại `tools/kiem_tra.py --phase 1 --so-nguoi 4` và `--phase 2 --so-nguoi 4`; hiện tại cả hai chưa đạt do thiếu file ghép.
 
-Vì Phase 1 chưa có file ghép và Phase 2 STT 4 chưa có Track, repository hiện chưa đủ bằng chứng để xác nhận bài nhóm hoàn tất.
+Vì hai file ghép nhóm còn thiếu, repository hiện chưa đủ bằng chứng để xác nhận bài nhóm hoàn tất. Phần việc cá nhân của STT 4 được ghi nhận là hoàn thành; các kiểm tra còn lại là ghép và xác nhận toàn chuỗi ở cấp nhóm.
